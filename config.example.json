@@ -1,0 +1,19 @@
+{
+  "repositories": [
+    {
+      "owner": "facebook",
+      "repo": "react",
+      "users": ["sebmarkbage"],
+      "daysLimit": 7,
+      "enableAI": true
+    }
+  ],
+  "settings": {
+    "defaultOutputDir": "./comments",
+    "delayBetweenRequests": 100,
+    "includeClosedPRs": true,
+    "maxPRsToProcess": null,
+    "daysLimit": null,
+    "enableAI": true
+  }
+}

@@ -1,0 +1,9 @@
+aiohttp>=3.8.0
+aiofiles>=23.0.0
+python-dotenv>=1.0.0
+typing-extensions>=4.5.0; python_version<"3.10"
+
+# Optional: AI providers for enhanced rule extraction
+# Uncomment the one you want to use:
+openai>=1.0.0  # For OpenAI GPT models
+# anthropic>=0.7.0  # For Claude models
