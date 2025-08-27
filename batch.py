@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""
-Batch processing script for GitHub Comments Fetcher Python version.
-"""
+"""Batch processing script for GitHub Comments Fetcher"""
 
 import asyncio
 import json
@@ -13,22 +11,15 @@ from typing import Any, Dict, List
 
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
 load_dotenv()
 
-# Add src directory to path for imports
 sys.path.append(str(Path(__file__).parent / 'src'))
 
 from src.fetcher import GitHubCommentsFetcher
 
 
 async def batch_process(config_path: str = "./config.json") -> None:
-    """
-    Batch process multiple repositories and users based on configuration file.
-
-    Args:
-        config_path: Path to configuration JSON file
-    """
+    """Batch process multiple repositories and users based on configuration file."""
     try:
         print('🚀 Starting batch processing...')
 
@@ -39,7 +30,6 @@ async def batch_process(config_path: str = "./config.json") -> None:
         fetcher = GitHubCommentsFetcher(token)
         await fetcher.display_rate_limit()
 
-        # Load configuration
         config_file = Path(config_path)
         if not config_file.exists():
             raise Exception(f'Configuration file {config_path} not found')

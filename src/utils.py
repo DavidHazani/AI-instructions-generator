@@ -1,6 +1,4 @@
-"""
-Utility functions for the GitHub Comments Fetcher Python version.
-"""
+"""Utility functions for the GitHub Comments Fetcher"""
 
 import json
 import re
@@ -12,15 +10,7 @@ import aiofiles
 
 
 async def analyze_comments(comments_dir: str) -> Dict[str, Any]:
-    """
-    Analyze saved comments and generate a summary report.
-
-    Args:
-        comments_dir: Directory containing saved comments
-
-    Returns:
-        Dictionary with analysis statistics
-    """
+    """Analyze saved comments and generate a summary report."""
     try:
         stats = {
             "total_comments": 0,

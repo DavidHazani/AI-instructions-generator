@@ -1,6 +1,5 @@
 """
-GitHub Comments Fetcher - Python Version
-A comprehensive Python application to fetch all PR comments from specific users in GitHub repositories.
+GitHub Comments Fetcher - Fetch PR comments and analyze with AI
 """
 
 import asyncio
@@ -14,25 +13,16 @@ from typing import Any, Dict, List, Optional
 import aiofiles
 import aiohttp
 
-# Import AI analyzer
 from .ai_analyzer import AICommentAnalyzer
 
-# Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 
 class GitHubCommentsFetcher:
-    """Main class for fetching GitHub PR comments."""
+    """Fetches GitHub PR comments and provides AI analysis."""
 
     def __init__(self, token: str, output_dir: str = "./comments"):
-        """
-        Initialize the fetcher.
-
-        Args:
-            token: GitHub personal access token
-            output_dir: Base output directory for saving comments
-        """
         if not token:
             raise ValueError("GitHub token is required")
 
@@ -53,37 +43,21 @@ class GitHubCommentsFetcher:
         output_dir: Optional[str] = None,
         days_limit: Optional[int] = None
     ) -> Dict[str, Any]:
-        """
-        Fetch all PR comments from a specific user in a repository.
-
-        Args:
-            owner: Repository owner
-            repo: Repository name
-            username: Username whose comments to fetch
-            output_dir: Custom output directory (optional)
-            days_limit: Only fetch comments from PRs created in the last N days (optional)
-
-        Returns:
-            Dictionary with fetch results
-        """
+        """Fetch all PR comments from a specific user in a repository."""
         try:
             print(f"\n🔍 Fetching PR comments for user \"{username}\" in {owner}/{repo}...")
 
             if days_limit:
                 print(f"📅 Filtering PRs created in the last {days_limit} days")
 
-            # Setup output directory
             base_output_dir = Path(output_dir) if output_dir else self.output_dir
             user_dir = base_output_dir / owner / repo / username
             user_dir.mkdir(parents=True, exist_ok=True)
 
-            # Calculate date cutoff if days_limit is specified
             date_cutoff = None
             if days_limit:
                 date_cutoff = datetime.now().replace(tzinfo=timezone.utc) - timedelta(days=days_limit)
 
-
-            # Get all pull requests
             pull_requests = await self.get_all_pull_requests(owner, repo, date_cutoff)
             days_text = f" (from last {days_limit} days)" if days_limit else ""
             print(f"📋 Found {len(pull_requests)} pull requests{days_text}")
@@ -95,7 +69,6 @@ class GitHubCommentsFetcher:
                 for pr in pull_requests:
                     print(f"\n📝 Processing PR #{pr['number']}: {pr['title']}")
 
-                    # Get PR review comments
                     review_comments = await self.get_pr_review_comments(
                         session, owner, repo, pr['number']
                     )
@@ -126,7 +99,7 @@ class GitHubCommentsFetcher:
                     # Add a small delay to respect rate limits
                     await asyncio.sleep(0.1)
 
-            print(f"\n✅ Fetch completed!")
+            print("\n✅ Fetch completed!")
             print(f"📊 Total PRs processed: {len(pull_requests)}")
             print(f"📊 Total comments found: {total_comments}")
             print(f"📊 Comments from {username}: {user_comments}")
@@ -233,7 +206,7 @@ class GitHubCommentsFetcher:
                 )
                 result["ai_analysis"] = ai_result
 
-                print(f"\n🎯 AI Analysis Summary:")
+                print("\n🎯 AI Analysis Summary:")
                 print(f"   📋 Extracted {ai_result['rules_count']} rules")
                 print(f"   🗂️  Organized into {len(ai_result['categories'])} categories")
                 print(f"   📁 AI rules saved to: {ai_result['output_dir']}")

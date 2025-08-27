@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-Interactive GitHub Comments Fetcher - Python Version
-Main entry point for the interactive mode.
-"""
+"""Interactive GitHub Comments Fetcher"""
 
 import asyncio
 import os
@@ -11,10 +8,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
 load_dotenv()
 
-# Add src directory to path for imports
 sys.path.append(str(Path(__file__).parent / 'src'))
 
 from src.fetcher import GitHubCommentsFetcher

@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""
-CLI interface for GitHub Comments Fetcher Python version.
-"""
+"""CLI interface for GitHub Comments Fetcher."""
 
 import argparse
 import asyncio
@@ -11,10 +9,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
 load_dotenv()
 
-# Add src directory to path for imports
 sys.path.append(str(Path(__file__).parent))
 
 from fetcher import GitHubCommentsFetcher

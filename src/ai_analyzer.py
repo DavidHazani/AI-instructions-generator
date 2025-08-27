@@ -1,6 +1,4 @@
-"""
-AI Comment Analyzer - Extract meaningful rules from PR comments and their context using AI agents
-"""
+"""AI Comment Analyzer - Extract coding rules from PR comments using AI"""
 
 import asyncio
 import json
@@ -17,17 +15,10 @@ logger = logging.getLogger(__name__)
 
 
 class AICommentAnalyzer:
-    """Analyzes PR comments and their context to extract meaningful AI rules using AI agents."""
+    """Analyzes PR comments to extract coding rules using AI."""
 
     def __init__(self, github_token: str, ai_provider: str = "openai", ai_api_key: Optional[str] = None):
-        """
-        Initialize the AI analyzer.
-
-        Args:
-            github_token: GitHub personal access token for API access
-            ai_provider: AI provider to use ("openai", "anthropic", or "local")
-            ai_api_key: API key for the AI provider (optional, will check env vars)
-        """
+        """Initialize the AI analyzer."""
         self.github_token = github_token
         self.ai_provider = ai_provider.lower()
         self.ai_api_key = ai_api_key or self._get_ai_api_key()
@@ -107,7 +98,7 @@ class AICommentAnalyzer:
         json_file = output_dir / "rules.json"
         await self._save_rules_json(ai_rules, json_file, owner, repo)
 
-        print(f"✅ AI analysis completed! Generated comprehensive instructions")
+        print("✅ AI analysis completed! Generated comprehensive instructions")
         print(f"📁 Instructions saved to: {instructions_file}")
         print(f"📁 JSON rules saved to: {json_file}")
 
